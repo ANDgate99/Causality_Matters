@@ -1,0 +1,5 @@
+*log
+*.code-workspace
+__pycache__
+.vscode
+*exp_log*
