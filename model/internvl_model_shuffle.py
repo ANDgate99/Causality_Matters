@@ -99,20 +99,20 @@ class CustomInternVLChatModel(InternVLChatModel):
         super().__init__(config)
 
     def set_shuffle_type(self, shuffle_type):
-        for layer in self.language_model.layers:
+        for layer in self.language_model.model.layers:
             layer.self_attn.shuffle_type = shuffle_type
         return
 
     def reset_flag(self):
-        for layer in self.language_model.layers:
+        for layer in self.language_model.model.layers:
             layer.self_attn.position_flag = False
         return
 
     def set_flag(self, idx, window_size=1):
         window_start = max(0, idx - window_size // 2)
-        window_end = min(len(self.language_model.layers), idx + window_size // 2 + 1)
+        window_end = min(len(self.language_model.model.layers), idx + window_size // 2 + 1)
         for i in range(window_start, window_end):
-            self.language_model.layers[i].self_attn.position_flag = True
+            self.language_model.model.layers[i].self_attn.position_flag = True
         return
 
     @torch.no_grad()
@@ -143,7 +143,7 @@ class CustomInternVLChatModel(InternVLChatModel):
             # find index of video tokens and text tokens
             video_idx = torch.where(selected)[0]
             query_idx = torch.where(~selected)[0]
-            for layer in self.language_model.layers:
+            for layer in self.language_model.model.layers:
                 layer.self_attn.video_idx = video_idx
                 layer.self_attn.query_idx = query_idx
 

@@ -269,7 +269,7 @@ def test_item(item, frames, num_patches_list, question_prompt, model, tokenizer,
                 "predicted_answer": predicted_answer,
                 "base_score_first": base_score_first,
                 "new_score_first": new_score_first,
-                "relative_diff_first": (new_score_first - base_score_first) * 100.0 / base_score_first,
+                "diff_first": new_score_first - base_score_first,
             }
             results.append(res)
 
@@ -352,7 +352,7 @@ def main():
         
         with open(output_file_path, "w") as f:
             json.dump(result, f, indent=4)
-        break
+        # break
         
     res_csv = pd.DataFrame.from_records(score_result)
     res_csv.to_csv(output_csv_path, index=False)

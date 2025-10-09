@@ -1,7 +1,6 @@
-CUDA_VISIBLE_DEVICES=2 python test_intern_shuffle.py \
-        --model "/home/shiyumeng/dataset/InternVL3_5-8B-Instruct" \
+CUDA_VISIBLE_DEVICES=1 python test_intern_shuffle.py \
         --method intern \
         --type "yes_no" \
-        --video_path "/home/shiyumeng/dataset/TempCompass/videos" \
+        --video_path "/path/to/TempCompass/videos" \
         --frames 8 \
         --output "exp_log"

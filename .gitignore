@@ -3,3 +3,5 @@
 __pycache__
 .vscode
 *exp_log*
+test1.sh
+test2.sh
